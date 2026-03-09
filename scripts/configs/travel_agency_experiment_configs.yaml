@@ -1,0 +1,314 @@
+dataset_name: travel_agency
+output_data_dir: ./data/synthetic/travel_agency_simpn
+
+experiment_configs:
+  # ===== Ground Truth / Baseline =====
+  - id: "ground_truth"
+    rq: "Ground Truth (baseline)"
+    inter_arrival_time_config:
+      name: inter_arrival_time_baseline
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" } # mean_A = 10
+    processing_time_config:
+      name: processing_time_baseline
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" } # mean_P = 5
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  - id: "BASELINE_0"
+    rq: "RQ0 Baseline (μ_A=10, μ_P=5, Res=2)"
+    inter_arrival_time_config:
+      name: inter_arrival_time_baseline
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" }
+    processing_time_config:
+      name: processing_time_baseline
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  # ===== SINGLE-FACTOR: Processing mean (Arrival fixed at μ_A=10) =====
+  - id: "P_MEAN_0p5"
+    rq: "RQ1 Processing mean 0.5× (μ_P=2.5) | A=μ_A, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_fix10
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" }
+    processing_time_config:
+      name: processing_time_proc_m2_5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "1.25" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  - id: "P_MEAN_0p7"
+    rq: "RQ1 Processing mean 0.7× (μ_P=3.5) | A=μ_A, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_fix10
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" }
+    processing_time_config:
+      name: processing_time_proc_m3_5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "1.75" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  - id: "P_MEAN_1p3"
+    rq: "RQ1 Processing mean 1.3× (μ_P=6.5) | A=μ_A, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_fix10
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" }
+    processing_time_config:
+      name: processing_time_proc_m6_5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "3.25" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  - id: "P_MEAN_1p5"
+    rq: "RQ1 Processing mean 1.5× (μ_P=7.5) | A=μ_A, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_fix10
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" }
+    processing_time_config:
+      name: processing_time_proc_m7_5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "3.75" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  # ===== SINGLE-FACTOR: Arrival mean (Processing fixed at μ_P=5) =====
+  - id: "A_MEAN_1p5"
+    rq: "RQ2 Arrival mean 1.5× (μ_A=15) | P=μ_P, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_arr_m15
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/15" }
+    processing_time_config:
+      name: processing_time_fix5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  - id: "A_MEAN_1p3"
+    rq: "RQ2 Arrival mean 1.3× (μ_A=13) | P=μ_P, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_arr_m13
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/13" }
+    processing_time_config:
+      name: processing_time_fix5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  - id: "A_MEAN_0p7"
+    rq: "RQ2 Arrival mean 0.7× (μ_A=7) | P=μ_P, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_arr_m7
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/7" }
+    processing_time_config:
+      name: processing_time_fix5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  - id: "A_MEAN_0p5"
+    rq: "RQ2 Arrival mean 0.5× (μ_A=5) | P=μ_P, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_arr_m5
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/5" }
+    processing_time_config:
+      name: processing_time_fix5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  # ===== SINGLE-FACTOR: Arrival shape (mean fixed at μ_A=10) =====
+  - id: "A_SHAPE_gamma_k2"
+    rq: "RQ3 Arrival shape Gamma(k=2, mean=10) | P=μ_P, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_shape_arr_k2
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "5" } # mean=10
+    processing_time_config:
+      name: processing_time_fix5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  # ===== SINGLE-FACTOR: Processing shape (mean fixed at μ_P=5) =====
+  - id: "P_SHAPE_logn"
+    rq: "RQ4 Processing shape Lognormal(mean=5, sigma=0.5) | A=μ_A, Res=2"
+    inter_arrival_time_config:
+      name: inter_arrival_time_fix10
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" }
+    processing_time_config:
+      name: processing_time_shape_proc_logn
+      config:
+        basic_config:
+          distribution: lognormal
+          params: { mu: 1.109437912, sigma: 0.5 } # mu = ln(5) - 0.5*sigma^2
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2
+
+  # ===== SINGLE-FACTOR: Resource capacity =====
+  - id: "R_CAP_1"
+    rq: "RQ? Resource capacity 1 | A=μ_A, P=μ_P"
+    inter_arrival_time_config:
+      name: inter_arrival_time_baseline
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" } # mean_A = 10
+    processing_time_config:
+      name: processing_time_baseline
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" } # mean_P = 5
+    resource_config:
+      name: resource_cap_1
+      config:
+        capacity: 1
+
+  - id: "R_CAP_3"
+    rq: "RQ? Resource capacity 3 | A=μ_A, P=μ_P"
+    inter_arrival_time_config:
+      name: inter_arrival_time_baseline
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/10" } # mean_A = 10
+    processing_time_config:
+      name: processing_time_baseline
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" } # mean_P = 5
+    resource_config:
+      name: resource_cap_3
+      config:
+        capacity: 3
+
+  # ===== Multi-factor combinations =====
+  - id: "AR_A1p5_R0p5"
+    rq: "Arrival + Resource (A +50%, P baseline, R -50%)"
+    inter_arrival_time_config:
+      name: l9_mean_a1_5
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/15" }
+    processing_time_config:
+      name: l9_mean_p1_0
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "2.5" }
+    resource_config:
+      name: resource_cap_1
+      config:
+        capacity: 1
+
+  - id: "AP_A1p5_P1p5"
+    rq: "Arrival + Processing (A +50%, P +50%, R baseline)"
+    inter_arrival_time_config:
+      name: l9_mean_a1_5
+      config:
+        basic_config:
+          distribution: exponential
+          params: { lambd: "1/15" }
+    processing_time_config:
+      name: l9_mean_p1_5
+      config:
+        basic_config:
+          distribution: gamma
+          params: { alpha: 2, beta: "3.75" }
+    resource_config:
+      name: resource_cap_2
+      config:
+        capacity: 2

@@ -1,0 +1,3 @@
+[submodule "external/log-distance-measures"]
+	path = external/log-distance-measures
+	url = https://github.com/AutomatedProcessImprovement/log-distance-measures.git
